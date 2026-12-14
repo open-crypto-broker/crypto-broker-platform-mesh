@@ -1,0 +1,6 @@
+.local
+consumer.kubeconfig
+bin
+*.test
+coverage.out
+README.md

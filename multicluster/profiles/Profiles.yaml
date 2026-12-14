@@ -1,0 +1,48 @@
+---
+Settings:
+  CryptoLibrary: native
+  KMS:
+    Enabled: false
+    Client: openbao
+    Config: openbao.yaml
+    Cache: false
+Profiles:
+  - Name: Default
+    API:
+      HashData:
+        HashAlg: sha3-512
+      SignData:
+        SigningMode: legacy
+        SignAlg: ecdsa
+        HashAlg: sha-512
+        SignatureFormat: RAW
+        KeyConstraints:
+          ECDSA:
+            MinKeySize: 384
+            MaxKeySize: 521
+      EncryptData:
+        EncryptAlg: aes-gcm
+        KeySize: 256
+      SignCertificate:
+        SignAlg: ecdsa
+        HashAlg: sha-512
+        SKIHashAlg: sha-256
+        Validity:
+          ValidNotBeforeOffset: -1h
+          ValidNotAfterOffset: 8760h
+        KeyConstraints:
+          Subject:
+            RSA:
+              MinKeySize: 2048
+              MaxKeySize: 4096
+            ECDSA:
+              MinKeySize: 256
+              MaxKeySize: 521
+          Issuer:
+            ECDSA:
+              MinKeySize: 384
+              MaxKeySize: 521
+        KeyUsage: [digitalSignature, keyEncipherment]
+        ExtendedKeyUsage: [clientAuth]
+        BasicConstraints:
+          CA: false
