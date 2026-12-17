@@ -6,7 +6,7 @@
 # cluster *and* kcp) brought up by the separate platform-mesh/helm-charts
 # local-setup. See docs/GUIDE.md for the full walkthrough.
 
-version: '3'
+version: '3.50'
 
 # Personal, machine-specific overrides (e.g. KCP_KUBECONFIG or
 # PM_HELM_CHARTS_DIR) can live in an untracked .env file. See .env.example.
