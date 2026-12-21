@@ -2,8 +2,8 @@
 ## The operator watches CryptoBroker resources and injects the
 ## crypto-broker-server sidecar into the target Deployments.
 
-ARG GO_VERSION=1.26
-ARG ALPINE_VERSION=3.24
+ARG GO_VERSION=1.27
+ARG ALPINE_VERSION=3.25
 
 ## Build stage
 # --platform=$BUILDPLATFORM builds on the builder's native architecture and
