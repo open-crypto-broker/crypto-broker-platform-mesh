@@ -77,7 +77,7 @@ jobs:
 
       - name: Extract release metadata
         id: meta
-        uses: open-crypto-broker/.github/actions/release-metadata@main # nolint # zizmor: ignore[unpinned-uses]
+        uses: open-crypto-broker/.github/actions/release-metadata@b2d870e7a243689e52377538021d6856d17647ae # v0.2.0
         with:
           image-base-name: operator
 
@@ -94,7 +94,7 @@ jobs:
       attestations: write # for creating build attestations
       artifact-metadata: write # for storing artifact metadata
 
-    uses: open-crypto-broker/.github/.github/workflows/release-docker-security.yaml@main # nolint # zizmor: ignore[unpinned-uses]
+    uses: open-crypto-broker/.github/.github/workflows/release-docker-security.yaml@b2d870e7a243689e52377538021d6856d17647ae # v0.2.0
     with:
       tag: ${{ needs.metadata.outputs.tag }}
       commit: ${{ needs.metadata.outputs.commit }}
